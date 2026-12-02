@@ -1,5 +1,5 @@
 diff --git a/src/shared/Config/Config.cpp b/src/shared/Config/Config.cpp
-index 031c3ad3..dd25706e 100644
+index 08594917..ee03ad34 100644
 --- a/src/shared/Config/Config.cpp
 +++ b/src/shared/Config/Config.cpp
 @@ -16,6 +16,9 @@
@@ -11,7 +11,7 @@ index 031c3ad3..dd25706e 100644
 +#include <string>
  
  INSTANTIATE_SINGLETON_2(Config, Config::Lock);
- INSTANTIATE_CLASS_MUTEX(Config, std::shared_timed_mutex);
+ INSTANTIATE_CLASS_MUTEX(Config, nonstd::shared_mutex);
 @@ -159,8 +162,55 @@ std::string Config::GetFilename() const
      return m_fileName;
  }
@@ -65,6 +65,6 @@ index 031c3ad3..dd25706e 100644
 +    if (GetPinnedValue(name, result))
 +        return true;
 +
-     std::shared_lock<std::shared_timed_mutex> guard(m_configLock);
+     std::shared_lock<nonstd::shared_mutex> guard(m_configLock);
  
      auto itr = m_configMap.find(name);
