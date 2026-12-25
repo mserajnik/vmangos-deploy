@@ -106,7 +106,7 @@ body:
     id: log-output
     attributes:
       label: Log output
-      description: The relevant output of `docker compose logs`, run from your vmangos-deploy directory. Paste the output as text, without shortening it. If you cannot tell which part is relevant, include the output of the affected service since it last started instead, and if it restarted on its own, the output from before that too. To find where it last started, run `docker compose logs --timestamps <service>`. If `docker compose logs` does not print anything, paste the command you ran and its complete terminal output instead.
+      description: The relevant output of `docker compose logs`, run from your vmangos-deploy directory. Paste the output as text, without shortening it. Make sure to redact any secrets that might be visible in the output. If you cannot tell which part is relevant, include the output of the affected service since it last started instead, and if it restarted on its own, the output from before that too. To find where it last started, run `docker compose logs --timestamps <service>`. If `docker compose logs` does not print anything, paste the command you ran and its complete terminal output instead.
       render: text
     validations:
       required: true
