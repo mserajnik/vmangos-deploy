@@ -9,15 +9,6 @@
 [![Latest VMaNGOS build][badge-latest-vmangos-build]][badge-latest-vmangos-build-url]
 [![Latest build date][badge-latest-build-date]][badge-latest-build-date-url]
 
----
-
-> [!WARNING]
-> vmangos-deploy was relaunched on 2026-10-04 with major changes that require
-> adjusting your configuration. If you used it before this date, work through
-> the [breaking changes](docs/breaking-changes.md) before you update.
-
----
-
 vmangos-deploy is a Docker-based solution for running [VMaNGOS][vmangos]. It
 offers:
 
