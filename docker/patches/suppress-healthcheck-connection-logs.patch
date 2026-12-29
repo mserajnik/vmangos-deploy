@@ -1,5 +1,5 @@
 diff --git a/src/game/Server/WorldSocket.cpp b/src/game/Server/WorldSocket.cpp
-index d5a67d9..e23eca8 100644
+index cfed632..432b3e6 100644
 --- a/src/game/Server/WorldSocket.cpp
 +++ b/src/game/Server/WorldSocket.cpp
 @@ -84,7 +84,10 @@ WorldSocket::WorldSocket(IO::Networking::AsyncSocket socket)
@@ -12,13 +12,13 @@ index d5a67d9..e23eca8 100644
 +    if (GetRemoteIpString() != "127.0.0.1")
 +        sLog.Out(LOG_NETWORK, LOG_LVL_BASIC, "[%s] Connection closed", GetRemoteIpString().c_str());
  
-     if (m_sessionNoAuthTimeout)
-     {
+     if (m_connectionCount)
+         m_connectionCount->fetch_sub(1, std::memory_order_relaxed);
 diff --git a/src/game/Server/WorldSocketMgr.cpp b/src/game/Server/WorldSocketMgr.cpp
-index 7fda44b..57d9266 100644
+index e58ac8a..55fcafd 100644
 --- a/src/game/Server/WorldSocketMgr.cpp
 +++ b/src/game/Server/WorldSocketMgr.cpp
-@@ -121,7 +121,10 @@ void WorldSocketMgr::OnNewClientConnected(IO::Networking::SocketDescriptor socke
+@@ -168,7 +168,10 @@ void WorldSocketMgr::OnNewClientConnected(IO::Networking::SocketDescriptor socke
              sLog.Out(LOG_BASIC, LOG_LVL_BASIC, "[%s] Connection rejected (banned ip)", worldSocket->GetRemoteIpString().c_str());
              return; // implicit close()
          }
